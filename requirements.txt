@@ -1,0 +1,9 @@
+torch
+numpy
+pandas
+pyarrow
+rapidfuzz
+wordfreq
+pytesseract
+pillow
+pytest

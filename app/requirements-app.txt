@@ -1,0 +1,9 @@
+torch
+numpy
+pandas
+matplotlib
+rapidfuzz
+pillow
+pymupdf
+pytesseract
+streamlit
