@@ -1,7 +1,7 @@
 import numpy as np, os, pickle, pytest, torch
 from rlocr.core import (cer, wer, gen_doc, Node, LayoutEnv, evaluate_nodes, raw_layout, heuristic_layout,
                         score_lba, set_lexicon, lexicon_fix, NODE_FEATURES, A_MERGE)
-from rlocr.evaluate import run_policy, test_docs, score, mean
+from rlocr.evaluate import run_policy, score, mean, test_docs as held_out_pages
 from rlocr.model import ActorCritic
 
 def test_text_metrics():
@@ -38,7 +38,7 @@ def test_english_lexicon_is_independent_of_the_generator():
     assert lexicon_fix("rnodel") == "model"           # the generator's own vocabulary always "knows" the answer
 
 def test_test_pages_are_fixed():
-    a, b = test_docs(3), test_docs(3)
+    a, b = held_out_pages(3), held_out_pages(3)
     assert [x.gt_text for x in a] == [x.gt_text for x in b]
 
 @pytest.mark.skipif(not os.path.exists("app/rl_ocr_agent.pkl"), reason="saved notebook agent not present")
@@ -46,7 +46,7 @@ def test_port_reproduces_notebook_results():
     """The ported code must give the notebook's numbers with the notebook's trained agent (first 20 test pages)."""
     d = pickle.load(open("app/rl_ocr_agent.pkl", "rb"))
     m = ActorCritic(); m.load_state_dict(d["state_dict"]); m.eval()
-    docs = test_docs(200)[:20]
+    docs = held_out_pages(200)[:20]
     r = mean(score(docs, lambda x: run_policy(x, m)))
     assert r["LBA"] > 0.95 and r["CER"] < 0.05
     assert mean(score(docs, raw_layout))["LBA"] < 0.3

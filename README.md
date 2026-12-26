@@ -1,5 +1,7 @@
 # RL agent for post-OCR layout correction
 
+[![tests](https://github.com/samhita18/rl-ocr-layout-correction/actions/workflows/tests.yml/badge.svg)](https://github.com/samhita18/rl-ocr-layout-correction/actions/workflows/tests.yml)
+
 OCR engines read characters well but often get page **structure** wrong: paragraphs come back as loose lines,
 two columns or table cells are glued into one box, and multi-column pages are read across the columns.
 This project trains a reinforcement-learning agent that repairs that structure *after* OCR, by editing the OCR
@@ -86,7 +88,7 @@ makes real mistakes (e.g. "rnodel" → "anode").
 
 ```bash
 pip install -r requirements.txt            # plus the Tesseract binary for real pages
-python -m pytest -q                        # 9 tests, incl. "the port reproduces the notebook's numbers"
+python -m pytest -q                        # 17 tests, incl. the README tables against the saved scores
 
 # synthetic experiments: 4 configurations x 5 seeds (~7 min per run on one CPU core; resumable)
 python scripts/run_experiments.py --only full noshape nograph scratch
